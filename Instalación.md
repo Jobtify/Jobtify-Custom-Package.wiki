@@ -72,7 +72,23 @@ Parámetros:
 
 **Importante**. Puedes agregar rutas locales en la URL del menú o agregar rutas externas. Para las rutas externas solo asegúrate de incluir el http://.
 
+3.7. Define la plantilla a utilizar. Usted puede personalizar su bolsa de empleo tanto como lo requiera, puede utilizar algunas de las plantillas predeterminadas o crear su propia plantilla. Para utilizar una plantilla es necesario definirla.
 
+`define('__TEMPLATE__', 'default');`
 
-3.6. Define las páginas nuevas del sitio
-Usted puede crear tantas páginas dentro de su bolsa de empleo como sea necesario, para ello necesita hacer dos cosas importantes. La primera es definirla en el siguiente bloque y la segunda es crearla dentro de la carpeta de su plantilla.
+Importante: Debe existir una carpeta con el nombre de la plantilla en **/themes/**
+
+3.8. Define las páginas nuevas del sitio: Usted puede crear tantas páginas dentro de su bolsa de empleo como sea necesario, para ello necesita hacer dos cosas importantes. La primera es definirla en el siguiente bloque y la segunda es crearla dentro de la carpeta de su plantilla. Por ejemplo, si desea crear la ruta "www.miempresa.com.com/empleo/nosotros", debe crear el archivo nosotros.php dentro de su carpeta de plantilla y definirla a continuación. No es necesario especificar la extensión php del archivo, JCP lo hace de manera automática.
+
+    define('__PAGES__', serialize([
+    		array("SLASH" => "nosotros", "ARCHIVO" => "nosotros"),
+    		array("SLASH" => "Busqueda", "ARCHIVO" => "busquedaavanzada"),
+    		array("SLASH" => "terminos-y-condiciones-de-uso", "ARCHIVO" => "terminos"),
+    		array("SLASH" => "aviso-de-privacidad", "ARCHIVO" => "privacidad"),
+
+    	])
+    );
+
+Parámetros:
+* SLASH: Es el nombre de la dirección/directorio que invocará a la plantilla: Por ejemplo: "www.miempresa.com.com/empleo/nosotros".
+* ARCHIVO: Es el nombre del archivo con extensión .php que invocará desde su carpeta de plantilla personalizada.
